@@ -1,0 +1,90 @@
+import java.util.Random;
+import java.util.Scanner;
+
+public class Game {
+    static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Random random = new Random();
+        System.out.println("Угадайте число от 1 до 100");
+        int bestResult = 1000;
+
+
+        boolean isGameContinue = true;
+
+        while (isGameContinue) {
+
+            int secretNumber = random.nextInt(100) + 1;
+
+            int attempts = 0;
+
+            boolean isGuessed = false;
+
+            while (!isGuessed) {
+
+                System.out.println("Ваше число: ");
+
+                String gamerInput = scanner.nextLine();
+
+
+                if (gamerInput.equals("RESULT")) {
+                    System.out.println("количество попыток в этой игре " + attempts);
+
+                    if (bestResult == 1000) {
+                        System.out.println("Лучшего результата пока нет");
+                    } else {
+                        System.out.println("Лучший результат: " + bestResult + " попыток");
+                    }
+                    continue;
+                }
+                int number = 0;
+
+                try {
+                    number = Integer.parseInt(gamerInput);
+                } catch (Exception e) {
+                    System.out.println("Ведите число или RESULT");
+                    continue;
+                }
+
+                if (number < 1 || number > 100) {
+                    System.out.println("Число должно быть от 1 до 100 включительно");
+
+                    continue;
+
+                }
+                attempts = attempts + 1;
+
+
+                if (number == secretNumber) {
+                    System.out.println("Вы угадали");
+                    if (attempts < bestResult) {
+                        bestResult = attempts;
+                        System.out.println("!!! ЭТО НОВЫЙ РЕКОРД !!!");
+                        System.out.println("Теперь лучший результат: " + bestResult + " попыток");
+                        isGuessed = true;
+                    }
+                } else if (number > secretNumber) {
+                    System.out.println("Не ожидал от тебя такого. Загаданное число МЕНЬШЕ, брат");
+                } else {
+                    System.out.println("Я сам в шоке, но, загаданное число БОЛЬШЕ, брат");
+                }
+            }
+
+                System.out.print("Хочешь сыграть еще? (да/нет): ");
+                String answer = scanner.nextLine();
+
+                if (answer.equals("да") || answer.equals("yes") || answer.equals("Yes") || answer.equals("ДА")) {
+                    // Игрок хочет играть дальше
+                    isGameContinue = true;
+                    System.out.println("Отлично! Новая игра начинается...");
+                    System.out.println();
+                } else {
+                    // Игрок хочет выйти
+                    isGameContinue = false;
+                    System.out.println();
+                    System.out.println("Спасибо за игру! Пока!");
+                }
+            }
+            scanner.close();
+
+        }
+    }
